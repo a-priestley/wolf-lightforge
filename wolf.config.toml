@@ -1,0 +1,29 @@
+# Add this app under a Wolf v7 profile, not at the top level.
+[[profiles.apps]]
+title = 'Lightforge'
+start_virtual_compositor = true
+icon_png_path = 'https://raw.githubusercontent.com/LightforgeProject/lightforge/v1.0.0-beta.14/packaging/icons/hicolor/512x512/apps/pro.tuxcore.Lightforge.png'
+
+[profiles.apps.runner]
+type = 'docker'
+name = 'WolfLightforge'
+image = 'ghcr.io/a-priestley/wolf-lightforge:latest'
+# Optional: bind a host library at the same path inside the container.
+# mounts = ['/absolute/host/games:/games:rw']
+mounts = []
+env = [
+    'RUN_SWAY=true',
+    'GOW_REQUIRED_DEVICES=/dev/input/* /dev/dri/* /dev/nvidia*',
+]
+devices = []
+ports = []
+base_create_json = '''{
+  "HostConfig": {
+    "IpcMode": "host",
+    "CapAdd": ["SYS_ADMIN", "SYS_NICE", "SYS_PTRACE", "NET_RAW", "MKNOD", "NET_ADMIN"],
+    "SecurityOpt": ["seccomp=unconfined", "apparmor=unconfined"],
+    "Ulimits": [{"Name":"nofile", "Hard":524288, "Soft":524288}],
+    "Privileged": false,
+    "DeviceCgroupRules": ["c 13:* rmw", "c 244:* rmw"]
+  }
+}'''
