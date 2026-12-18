@@ -6,7 +6,7 @@ FROM ghcr.io/games-on-whales/lutris:fedora AS base
 
 ARG LIGHTFORGE_VERSION=1.0.0-beta.15
 ARG LIGHTFORGE_RPM=lightforge-1.0.0.beta.15-1.x86_64.rpm
-ARG LIGHTFORGE_SHA256=sha256:6a3f62975c24edc858996c9db7794c6849d302905e774861a711db10d59d3243
+ARG LIGHTFORGE_SHA256=6a3f62975c24edc858996c9db7794c6849d302905e774861a711db10d59d3243
 
 RUN curl --fail --location --retry 3 \
     "https://github.com/LightforgeProject/lightforge/releases/download/v${LIGHTFORGE_VERSION}/${LIGHTFORGE_RPM}" \
