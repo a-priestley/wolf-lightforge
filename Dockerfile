@@ -30,28 +30,3 @@ COPY --from=tray-proxy /usr/bin/xembedsniproxy /usr/bin/xembedsniproxy
 COPY waybar.jsonc /cfg/waybar/config.jsonc
 COPY sway-tray.conf /etc/sway/config.d/lightforge-tray.conf
 COPY --chmod=755 startup.sh /opt/gow/startup-app.sh
-
-# Keep the existing local build customized; use --target base for sharing.
-FROM base AS personal
-
-RUN curl --fail --location https://repo.librewolf.net/librewolf.repo \
-    --output /etc/yum.repos.d/librewolf.repo \
-    && curl --fail --location https://repo.librewolf.net/pubkey.gpg \
-    --output /tmp/librewolf-key.gpg \
-    && gpg --show-keys --with-colons /tmp/librewolf-key.gpg \
-    | grep -q '^fpr:::::::::662E3CDD6FE329002D0CA5BB40339DD82B12EF16:' \
-    && rpm --import /tmp/librewolf-key.gpg \
-    && dnf install -y librewolf \
-    && desktop="$(basename "$(rpm -ql librewolf | grep '^/usr/share/applications/.*\.desktop$')")" \
-    && printf '[Default Applications]\nx-scheme-handler/http=%s\nx-scheme-handler/https=%s\ntext/html=%s\n' \
-    "$desktop" "$desktop" "$desktop" > /etc/xdg/mimeapps.list \
-    && dnf clean all \
-    && rm /tmp/librewolf-key.gpg
-
-RUN dnf install -y cosmic-files \
-    && printf 'inode/directory=com.system76.CosmicFiles.desktop\n' >> /etc/xdg/mimeapps.list \
-    && dnf clean all
-
-
-ENV BROWSER=/usr/bin/librewolf
-

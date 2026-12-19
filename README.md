@@ -4,13 +4,13 @@ A Fedora-based [Games on Whales](https://github.com/games-on-whales/gow) image r
 
 ## Configure
 
-The published image is `ghcr.io/a-priestley/wolf-lightforge:latest`. Alternatively, build locally with `docker build --target base -t wolf-lightforge:community .` and change the image name in the example configuration.
+The published image is `ghcr.io/a-priestley/wolf-lightforge:latest`, also tagged with the full Lightforge version (for example, `1.0.0-beta.15`). Version tags are updated when the image is rebuilt. Alternatively, build locally with `docker build -t wolf-lightforge:community .` and change the image name in the example configuration.
 
 Add `wolf.config.toml` under the appropriate profile in your Wolf v7 configuration. To expose the app directly in Moonlight or within Wolf UI, add it to the corresponding profile; see [Wolf configuration](https://games-on-whales.github.io/wolf/stable/user/configuration.html). Restart Wolf as required to apply configuration changes. The example grants device access and elevated container capabilities; review them for your environment.
 
 Wolf provides persistent application profile storage. For an existing game library, uncomment the example bind mount and change the host path; the container path is the path to select in Lightforge. A writable shared library can be modified by either host or container applications: avoid simultaneous updates. Prefixes and app settings are separate from the game library. Host-specific settings, such as MangoHud configuration, can be mounted separately if desired.
 
-The default build target, `personal`, retains the original local LibreWolf and COSMIC Files setup. To customize a shared image, derive from `wolf-lightforge:community`, install your preferred applications and configure their XDG MIME handlers. Build the `base` target for redistribution.
+To customize the image, derive from `wolf-lightforge:community`, install your preferred applications and configure their XDG MIME handlers.
 
 ## Updates and limitations
 
